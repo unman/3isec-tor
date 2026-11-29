@@ -63,21 +63,21 @@ update-repo-unstable:
 
 install-common:
 	install -D start_tor_proxy.sh $(DESTDIR)/usr/lib/3isec-tor/start_tor_proxy.sh
-	install -D torrc.tpl $(DESTDIR)/usr/lib/3isec-tor/torrc.tpl
-	install -D newtable.nft $(DESTDIR)/usr/lib/3isec-tor/nft/newtable.nft
-	install -D filter_ip4.nft $(DESTDIR)/usr/lib/3isec-tor/nft/filter_ip4.nft
+	install -D --mode=0644 torrc.tpl $(DESTDIR)/usr/lib/3isec-tor/torrc.tpl
+	install -D --mode=0644 newtable.nft $(DESTDIR)/usr/lib/3isec-tor/nft/newtable.nft
+	install -D --mode=0644 filter_ip4.nft $(DESTDIR)/usr/lib/3isec-tor/nft/filter_ip4.nft
 	install -D watch_fw.sh $(DESTDIR)/usr/lib/3isec-tor/nft/watch_fw.sh
-	install -D update_fw.sed $(DESTDIR)/usr/lib/3isec-tor/nft/update_fw.sed
+	install -D --mode=0644 update_fw.sed $(DESTDIR)/usr/lib/3isec-tor/nft/update_fw.sed
 	install -D update_nft.sh $(DESTDIR)/usr/lib/3isec-tor/nft/update_nft.sh
-	install -D README.md $(DESTDIR)/usr/lib/3isec-tor/README
-	install -D 99-3isec-tor-hook.rules $(DESTDIR)/lib/udev/rules.d/99-3isec-tor-hook.rules
-	install -D 3isec-tor.service $(DESTDIR)/lib/systemd/system/3isec-tor.service 
-	install -D 3isec-watcher.service $(DESTDIR)/lib/systemd/system/3isec-watcher.service 
+	install -D --mode=0644 README.md $(DESTDIR)/usr/lib/3isec-tor/README
+	install -D --mode=0644 99-3isec-tor-hook.rules $(DESTDIR)/lib/udev/rules.d/99-3isec-tor-hook.rules
+	install -D --mode=0644 3isec-tor.service $(DESTDIR)/lib/systemd/system/3isec-tor.service 
+	install -D --mode=0644 3isec-watcher.service $(DESTDIR)/lib/systemd/system/3isec-watcher.service 
 
 install-rh: install-common
-	install -D torproject.repo $(DESTDIR)/etc/yum.repos.d/torproject.repo
-	install -D RPM-GPG-KEY-torproject.org.asc $(DESTDIR)/etc/pki/rpm-gpg/RPM-GPG-KEY-torproject.org.asc
+	install -D --mode=0644 torproject.repo $(DESTDIR)/etc/yum.repos.d/torproject.repo
+	install -D --mode=0644 RPM-GPG-KEY-torproject.org.asc $(DESTDIR)/etc/pki/rpm-gpg/RPM-GPG-KEY-torproject.org.asc
 
 install-deb: install-common
-	install -D torproject.list $(DESTDIR)/etc/apt/sources.list.d/torproject.list
-	install -D tor-archive-keyring.gpg  $(DESTDIR)/usr/lib/3isec-tor/tor-archive-keyring.gpg
+	install -D --mode=0644 torproject.list $(DESTDIR)/etc/apt/sources.list.d/torproject.list
+	install -D --mode=0644 tor-archive-keyring.gpg  $(DESTDIR)/usr/lib/3isec-tor/tor-archive-keyring.gpg
